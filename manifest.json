@@ -1,0 +1,28 @@
+{
+    "manifest_version": 3,
+    "name": "DeBotX",
+    "version": "1.0",
+    "description": "Filters out tweets with em dashes, with a toggle switch.",
+    "permissions": ["scripting", "storage"],"browser_specific_settings": {
+      "gecko": {
+        "id": "DeBotX@emenier.com",
+        "strict_min_version": "109.0",
+        "data_collection_permissions": {
+          "required": ["none"]
+        }
+      }
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "48": "icon.png"
+      }
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://twitter.com/*", "https://x.com/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }
